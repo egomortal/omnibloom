@@ -33,8 +33,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 40551,
-      "sha256": "53674fc4ac76d89b8060d88e8dc4a22d393dd5e60afefd1af73a28368b238e8d"
+      "bytes": 41721,
+      "sha256": "da2b4fe1abd450f7ceaa62ae4ef1234fc54d0b0b88eaea7b2fa15286d3232923"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -5888,8 +5888,8 @@
     },
     {
       "path": "omni/native-title/patches/build/build-omni-gpupages-rc6-title-ftl-release.sh",
-      "bytes": 91738,
-      "sha256": "2357e2ff8a45a7ebc7d8985e31aa5d4799283ea7a3c4c867cc30cb85ace18181"
+      "bytes": 93583,
+      "sha256": "9e1ababcc320c32cfeb2342891ad9712f52a33e73ea7a321899ff1ff2d50ae60"
     },
     {
       "path": "omni/native-title/patches/build/build-omni-gpupages-rc6-title-ftl.sh",
@@ -8527,14 +8527,49 @@
       "sha256": "d7833b1fb2b422f3b942ab8d6538dc120245cbf907506b708aebe6e8eb5fa0f9"
     },
     {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_a4k.cpp",
+      "bytes": 5193,
+      "sha256": "94f632c44dffd24a571b35aa5cada368c3b6419743f6282a7b1fe3ecba2e19af"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_a4k_ref.py",
+      "bytes": 4319,
+      "sha256": "36baae787aa7e203dbdd078e60803912cfedc022e363b15518c65f663a133107"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_ai.cpp",
+      "bytes": 15270,
+      "sha256": "db554c075fb268198f1f3c2b8be92441cce81233a4e32a811764c975c4685129"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_ai_shell.cpp",
+      "bytes": 2281,
+      "sha256": "06193ab12fbdfddb3f937c16158f5c09b3de1f577a40a6a6b2ac976b09eed1fc"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_artcnn_ref.py",
+      "bytes": 4750,
+      "sha256": "9e8b215159caacae178a2bedd0803c3e9c50c73e91911cdd347f9f8f16129efe"
+    },
+    {
       "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_enhance.cpp",
-      "bytes": 8805,
-      "sha256": "5cf2052dd39711be79e09d4706de67bb07a126bd37621408a239421ab36bcb93"
+      "bytes": 8844,
+      "sha256": "acfc96e8fb920e1289c82ec4abac2ff3eb6f0bfa9f867e1a738a1789fc13f928"
     },
     {
       "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_enhance_shell.cpp",
-      "bytes": 1491,
-      "sha256": "97346205cf2489ff936011eed3926a4aaeb222fb928f931c0e50bfd800e8477d"
+      "bytes": 1715,
+      "sha256": "bc5bed6102cc8852d2965c159e4a20f866eed560a0beb7d81684dd8b68c55258"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_fsr1.cpp",
+      "bytes": 12312,
+      "sha256": "0527de711afb84da687906df5769d6abf5a21baeed824893074f064926e1e909"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_fsr1_shell.cpp",
+      "bytes": 1646,
+      "sha256": "31bd72ec6c7e224421c19e4605ff1f0771132043dc0a53504df9e0404be00515"
     },
     {
       "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_keys.cjs",
@@ -8545,6 +8580,11 @@
       "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_keys.cpp",
       "bytes": 14867,
       "sha256": "b86ff6fdb0f9bf59b3f19125ad1212d2747b3d3fe10934d620e3148d48d429f0"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_video_ravu_ref.py",
+      "bytes": 4579,
+      "sha256": "9c5252ca1559e9b21c08b214921948939567959b702644f48a3b080694440c4c"
     },
     {
       "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_web_apps.cpp",
@@ -8605,6 +8645,96 @@
       "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/test_zapper_js.cjs",
       "bytes": 10780,
       "sha256": "b061b1e070f32179c2006b4e2fb8e4dcf4b11a9c57a504eb73375769d9f1373f"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/upscale_a4k_edit.py",
+      "bytes": 14307,
+      "sha256": "4b9a45aff3e02593166b0569a0ec2b6de01880e340c79bc0a55fb757cc7f99bc"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/upscale_a4k_gen.py",
+      "bytes": 10043,
+      "sha256": "10dd24493f7f2a7a310f34d03fcb670730910ee21b6fe801eef66972e6001dd6"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/upscale_bundle_headers.py",
+      "bytes": 1976,
+      "sha256": "c70cd2c8830127b9f5d4dbe8d80c32977f072548d5734e47c68410e815d2913d"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/upscale_fsr1_edit.py",
+      "bytes": 11356,
+      "sha256": "c0de1e0d4e3798359bae17a13a0d8751263f27d74ac2e40eeb95b76cac2af013"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/upscale_hook_edit.py",
+      "bytes": 19029,
+      "sha256": "06c40cef7fa89ee67557f902b2f279d260dfb92984cc5883c241066deb518481"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/upscale_mpvhook_gen.py",
+      "bytes": 11050,
+      "sha256": "98118130bdb830c868c623d21a7602a04e42d9ab85547573b897ee68cada6da2"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/upscale_ravu_edit.py",
+      "bytes": 12251,
+      "sha256": "3e174466700856b02ed20e6f002620e7afa572059462911fcca5f9bdfc8c2d6c"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/tools/upscale_venlive_edit.py",
+      "bytes": 4440,
+      "sha256": "f0875107039958f5c69763fd2491a554b4c1388de0ea2f65099419ac48aeaddf"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/Anime4K-LICENSE",
+      "bytes": 1084,
+      "sha256": "36191332f59280d16f096e382521661f83bd7b477db76071b0639a3f213b3ade"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/Anime4K_Upscale_CNN_x2_M.glsl",
+      "bytes": 37985,
+      "sha256": "249dc3be467f556ed3361deea79f42bac1ae57456c22588c2cc3c2ee8808909c"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/Anime4K_Upscale_CNN_x2_S.glsl",
+      "bytes": 18796,
+      "sha256": "90b65a4f36950852a34e5f12beb179fafed59fa8d911887e0f5f184337998edf"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/ArtCNN-LICENSE",
+      "bytes": 1096,
+      "sha256": "c36a312235c1b9fd11773902dfd091f038f7d796f849e344efe233c06d7ae46e"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/ArtCNN_C4F16.glsl",
+      "bytes": 214312,
+      "sha256": "33d06265dcc83f0e521aa7343571022b3d76c9c4b05f98b61f75a5efd67bd921"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/SHA256SUMS",
+      "bytes": 714,
+      "sha256": "0980cab6fe8e4019f35544fdb6129a1b027f0d2f3a0288d5b54fbe5bc245181f"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/SOURCES.txt",
+      "bytes": 1944,
+      "sha256": "5acbc10e7e42ba0d64028784482e34b11a109f7e43aa4c2a0b1a349a75844590"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/mpv-prescalers-LICENSE",
+      "bytes": 7816,
+      "sha256": "ea7d049c7705dc13afc202dd18e1827f3484f8212fd3fa7b82fc4a0c363432c9"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/nnedi3-nns32-win8x4.hook",
+      "bytes": 61090,
+      "sha256": "3293bc7be87efc705ba6863a3decefa568ede88c49c9bec1bedbc43eb03370aa"
+    },
+    {
+      "path": "omni/native-title/patches/experimental/gpu-pages/stage1/upscalers-src/ravu-lite-ar-r3.hook",
+      "bytes": 128364,
+      "sha256": "3192ea61662a96b98ef3bd1fd0b420db322944ff9a0b9bedbd341dd8a359035d"
     },
     {
       "path": "omni/native-title/patches/experimental/hdr/README.md",
@@ -16213,8 +16343,8 @@
     },
     {
       "path": "omni/pages/bundle-clean4/whatsnew/whatsnew.json",
-      "bytes": 23974,
-      "sha256": "6a08faa056d19900517d2bc2528c25c3cac7e5dda6d64392ea271c6ae4e1a755"
+      "bytes": 25420,
+      "sha256": "8d2262c4e245777ae2dc23661d107dd56cd41bde1e6ef44f92ed41608f6d0941"
     },
     {
       "path": "omni/pages/bundle-r46/accents/accents.css",
@@ -21983,13 +22113,13 @@
     },
     {
       "path": "tools/gen_whatsnew.py",
-      "bytes": 13325,
-      "sha256": "ccaf18cd9c852b4a6cd8c8702c97fed9eaaa8b3b08709d4f3d88860735ddfb6d"
+      "bytes": 13432,
+      "sha256": "3ca1bb24d9746b3592da607ff00a098d941da061dedefcac39f84155c56d7235"
     },
     {
       "path": "tools/test_gen_whatsnew.py",
-      "bytes": 7752,
-      "sha256": "d99c87866b3c4f623b69f85c703c5641e016a0bff5faf2e6ed4b8a2e2b0ac121"
+      "bytes": 7828,
+      "sha256": "cb0612593069d2c96960ce94edf5c95d0584fbc1cec61ace6c7622e614488399"
     },
     {
       "path": "tools/test_help_page.cjs",
