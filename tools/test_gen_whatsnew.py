@@ -23,6 +23,7 @@ inline const std::vector<Entry>& table()
     { kVideo, { gDpad }, 0, false, "YouTube TV mode: the remote's arrows", "{Cross} is Enter", "x" },
     { kVideo, { gOptions }, 0, false, "Now playing", "", "x" },
     { kVideo, { gOptions }, 0, false, "Sleep timer", "", "x" },
+    { kVideo, { gR2, gR3 }, '+', false, "Next video upscaling", "", "x" },
     { kKeyboard, { gDpadUp }, 0, false, "Word suggestions", "", "x" },
     { kHistory, { gTriangle }, 0, false, "Search", "", "x" },
     { kBrowsing, { gOptions }, 0, false, "Options menu", "{Options} again closes it", "x" },

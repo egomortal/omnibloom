@@ -62,6 +62,7 @@ FEATURES = (
     (r'^Ad block in embedded frames', 'privacy', None, 'Browser settings', 'settings'),
     (r'^"?Now playing', 'video', ('Video', 'Now playing'), 'Options, while a tab plays', 'options'),
     (r'^Sleep timer', 'video', ('Video', 'Sleep timer'), 'Options', 'options'),
+    (r'^AI video upscaling', 'video', ('Video', 'Next video upscaling'), 'Browser settings', 'settings'),
     (r'^Keyboard word suggestions', 'keyboard', ('Keyboard', 'Word suggestions'), 'Browser settings', 'settings'),
     (r'^Search shortcuts', 'browsing', None, 'Address bar, start page', None),
     (r'^History', 'browsing', ('History', 'Search'), 'Options > Browse > History', 'history'),

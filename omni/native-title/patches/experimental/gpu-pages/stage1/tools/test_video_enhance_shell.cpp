@@ -11,12 +11,12 @@ int main()
 {
     namespace V = OmniVideoEnhance;
     CHECK(V::parse(nullptr) == 0); CHECK(V::parse("") == 0); CHECK(V::parse("junk") == 0); CHECK(V::parse("-1") == 0);
-    CHECK(V::parse("1\n") == 1); CHECK(V::parse("  2") == 2); CHECK(V::parse("7") == 2); CHECK(V::parse("0") == 0);
-    CHECK(V::step(0, 1) == 1); CHECK(V::step(1, 1) == 2); CHECK(V::step(2, 1) == 0);
-    CHECK(V::step(0, -1) == 2); CHECK(V::step(2, -1) == 1); CHECK(V::step(9, 1) == 0);
+    CHECK(V::parse("1\n") == 1); CHECK(V::parse("  2") == 2); CHECK(V::parse("7") == 7); CHECK(V::parse("12") == 8); CHECK(V::parse("0") == 0);
+    CHECK(V::step(0, 1) == 1); CHECK(V::step(1, 1) == 2); CHECK(V::step(2, 1) == 3);   // OMNI_VIDEO_HOOKNETS_V1: order 0 1 2 3 4 7 5 6 8
+    CHECK(V::step(0, -1) == 8); CHECK(V::step(4, 1) == 7); CHECK(V::step(7, 1) == 5); CHECK(V::step(8, 1) == 0); CHECK(V::step(2, -1) == 1); CHECK(V::step(9, 1) == 0);   // 9 clamps to 8 (ArtCNN), the last in the order
     CHECK(!strcmp(V::settingValue(0), "Off")); CHECK(!strcmp(V::settingValue(1), "Smooth")); CHECK(!strcmp(V::settingValue(2), "Sharp"));
-    CHECK(!strcmp(V::settingValue(-3), "Off")); CHECK(!strcmp(V::settingValue(5), "Sharp"));
-    for (int l = 0; l < 3; ++l) { CHECK(strlen(V::settingDetail(l)) > 0 && strlen(V::settingDetail(l)) < 80); CHECK(strlen(V::changedNotice(l)) < 80); }
+    CHECK(!strcmp(V::settingValue(-3), "Off")); CHECK(!strcmp(V::settingValue(12), "ArtCNN"));
+    for (int l = 0; l < V::kLevels; ++l) { CHECK(strlen(V::settingDetail(l)) > 0 && strlen(V::settingDetail(l)) < 80); CHECK(strlen(V::changedNotice(l)) < 80); }
     CHECK(V::kRowId == 8463);
     CHECK(omni_gpu_video_set_enhance == nullptr);   // weak and not linked here: the shell must check it
     printf("VIDEO ENHANCE SHELL TESTS: %d checks, %d failed\n", n, fails);

@@ -1,0 +1,21 @@
+Upstream shader sources of Omni's video upscalers (Browser settings > Video upscaling), unchanged, with their licences.
+The title build's tools turn them into Vulkan compute shaders (stage1/tools/upscale_*.py); SHA256SUMS has their hashes.
+
+ravu-lite-ar-r3.hook        RAVU AI     https://raw.githubusercontent.com/bjin/mpv-prescalers/master/compute/ravu-lite-ar-r3.hook
+nnedi3-nns32-win8x4.hook    NNEDI3 AI   https://raw.githubusercontent.com/bjin/mpv-prescalers/master/compute/nnedi3-nns32-win8x4.hook
+                            LGPL-3.0-or-later (mpv-prescalers-LICENSE)
+Anime4K_Upscale_CNN_x2_S.glsl  Anime4K Fast  https://raw.githubusercontent.com/bloc97/Anime4K/v4.0.1/glsl/Upscale/Anime4K_Upscale_CNN_x2_S.glsl
+Anime4K_Upscale_CNN_x2_M.glsl  Anime4K       https://raw.githubusercontent.com/bloc97/Anime4K/v4.0.1/glsl/Upscale/Anime4K_Upscale_CNN_x2_M.glsl
+                            MIT (Anime4K-LICENSE)
+ArtCNN_C4F16.glsl           ArtCNN      https://raw.githubusercontent.com/Artoriuz/ArtCNN/main/GLSL/ArtCNN_C4F16.glsl
+                            MIT (ArtCNN-LICENSE, https://raw.githubusercontent.com/Artoriuz/ArtCNN/main/LICENSE)
+
+FSR is AMD FidelityFX Super Resolution 1 (EASU + RCAS), written for Omni's video shader from AMD's published algorithm
+(MIT); Smooth and Sharp are Omni's own.
+
+Order of the build steps (the title release recipe runs them on the eboot and engine trees):
+  upscale_fsr1_edit.py, upscale_ravu_edit.py, upscale_venlive_edit.py, upscale_a4k_edit.py (with upscale_a4k_gen.py),
+  upscale_hook_edit.py (with upscale_mpvhook_gen.py), upscale_bundle_headers.py.
+Host tests (lavapipe): test_video_fsr1.cpp, test_video_ai.cpp, test_video_a4k.cpp, test_video_enhance.cpp; the shell
+tests test_video_fsr1_shell.cpp, test_video_ai_shell.cpp, test_video_enhance_shell.cpp; references computed from these
+upstream files: test_video_ravu_ref.py, test_video_a4k_ref.py, test_video_artcnn_ref.py.

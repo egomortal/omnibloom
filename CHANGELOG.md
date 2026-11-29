@@ -5,6 +5,16 @@
 We're in the final stretch of building out Omni's browser features: about 200 new features are being added on the dev branch over the coming days. After that, work moves to refinement: testing on the console, fixing what turns up, and polishing before the next release. Until then, these features are in development and not yet in a release.
 
 ### Omni
+- **AI video upscaling (Omni 0.5.6):** Browser settings > Video upscaling now has nine choices for video shown larger
+  than its own size (720p or 1080p on a 4K TV): Off, Smooth, Sharp, **FSR** (AMD FidelityFX Super Resolution 1),
+  **RAVU AI** and **NNEDI3 AI** (trained upscalers for films and live video), **Anime4K Fast**, **Anime4K** and
+  **ArtCNN** (neural networks for anime and cartoons). R2 + R3 in full-screen video steps to the next one and shows its
+  name ("Upscaling: RAVU AI"); the choice is saved. Off by default. They run on the console's GPU: on a 4K TV the
+  heaviest (ArtCNN on 1080p video) takes about 7 ms of the 16.7 ms a 60 fps frame has, the others 1.3 to 4.3 ms, with no
+  dropped frames in the console tests. RAVU AI and NNEDI3 AI work from 1.4x up, ArtCNN from 1.3x and Anime4K from 1.2x;
+  for a smaller enlargement FSR is used instead. 1:1, smaller and HDR video are unchanged, and Omni's own HLS player
+  (playlist streams) does not use them yet; MP4 files, YouTube and other page video do. The shaders come from
+  mpv-prescalers (RAVU, NNEDI3; LGPL-3.0), Anime4K (MIT) and ArtCNN (MIT), sources and licences in the repository.
 - **Video buffers up to 20 minutes ahead (Omni 0.5.5):** Omni's own media players (native HLS streams and plain video
   files) now fetch up to 20 minutes ahead instead of a few seconds, so a slow or uneven connection no longer stops the
   picture. Page video (MSE) may hold up to 1 GiB instead of 32 MiB; sites' own players still decide how far ahead they

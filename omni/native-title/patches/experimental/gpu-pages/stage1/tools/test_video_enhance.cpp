@@ -10,7 +10,7 @@
 //   4  verify() still compares with the old rule while a level is set: the CPU-equivalent reference (level 0 output)
 //      verifies 3/3 and the module reports the depth as verified
 //   5  1:1 and shrinking are untouched by any level (byte-identical to level 0)
-//   6  the setter clamps (-5 -> 0, 9 -> 2)
+//   6  the setter clamps (-5 -> 0, 9 -> 8: OMNI_VIDEO_HOOKNETS_V1 has levels 0-8)
 // Build (WSL): clang++ -std=c++17 -O2 -DOMNI_GPU_VIDEO_HOST_TEST -isystem <Vulkan headers> -I<ews>/engine/media
 //   -I<ews>/fetch test_video_enhance.cpp <ews>/engine/media/OmniGpuVideo.cpp -l:libvulkan.so.1 -pthread
 // Run: VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json ./ve   (exit 0 only if every check passes)
@@ -136,7 +136,7 @@ int main()
     // 6: clamping
     omni_gpu_video_set_enhance(-5); const int lo = omni_gpu_video_get_enhance();
     omni_gpu_video_set_enhance(9); const int hi = omni_gpu_video_get_enhance();
-    check(lo == 0 && hi == 2, "6 the level is clamped (-5 -> %d, 9 -> %d)", lo, hi);
+    check(lo == 0 && hi == 8, "6 the level is clamped (-5 -> %d, 9 -> %d)", lo, hi);
     omni_gpu_video_set_enhance(0);
     drop(a); drop(b); drop(c);
     omni_gpu_video_shutdown();

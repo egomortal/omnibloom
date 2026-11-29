@@ -452,6 +452,25 @@ python3 "$S1/tools/apply_hw_queue_family.py" "$TT" > "$LT_/apply_hw_queue_family
 st "OMNI_HW_QUEUE_FAMILY_V1: $(tail -1 "$LT_/apply_hw_queue_family.log")"
 python3 "$S1/tools/apply_media_buffer.py" "$TT" > "$LT_/apply_media_buffer.log" 2>&1 || { st "apply_media_buffer FAILED: $(tail -1 "$LT_/apply_media_buffer.log")"; exit 1; }
 st "OMNI_MEDIA_BUFFER_V1: $(paste -sd' ' "$LT_/apply_media_buffer.log")"
+# OMNI_VIDEO_UPSCALERS_V1 (2026-11-29, Omni 0.5.6): Browser settings > Video upscaling gets FSR 1, RAVU AI, NNEDI3 AI,
+# Anime4K Fast / Anime4K and ArtCNN (levels 3-8, after Off / Smooth / Sharp), and R2 + R3 in full-screen video steps
+# through them. The tools edit the eboot workspace's video module + shader ($NE) and the engine's Video upscaling and
+# video-key files ($TT/engine/entry) together, so they run on a view of both (eboot -> $NE, engine -> $TT/engine);
+# the upstream shaders + licences are in stage1/upscalers-src. Here: before the switch to state T (engine compile) and
+# before prep_launch.py (which compiles $NE/engine/media); replayed on stable 0.5.5's trees, the result is the
+# console-tested build's sources byte for byte.
+UPV=/tmp/omni-upscale-view-$$; UPS="$S1/upscalers-src"; rm -rf "$UPV" && mkdir -p "$UPV" && ln -s "$NE" "$UPV/eboot" && ln -s "$TT/engine" "$UPV/engine" || { st "upscaler view FAILED"; exit 1; }
+(cd "$UPS" && sha256sum -c --quiet SHA256SUMS) > "$LT_/upscalers_src.log" 2>&1 || { st "upscaler sources do not match SHA256SUMS: $(tail -1 "$LT_/upscalers_src.log")"; exit 1; }
+export OMNI_SPV2H="$NE/tools/spv_to_header.py"
+upstep() { local tool=$1; shift; (cd /tmp && python3 "$S1/tools/$tool" "$UPV" "$@") >> "$LT_/upscalers.log" 2>&1 || { st "$tool FAILED: $(tail -1 "$LT_/upscalers.log")"; exit 1; }; }
+upstep upscale_fsr1_edit.py
+upstep upscale_ravu_edit.py "$UPS/ravu-lite-ar-r3.hook"
+upstep upscale_venlive_edit.py
+upstep upscale_a4k_edit.py "$S1/tools/upscale_a4k_gen.py" "$UPS/Anime4K_Upscale_CNN_x2_S.glsl" "$UPS/Anime4K_Upscale_CNN_x2_M.glsl"
+upstep upscale_hook_edit.py "$S1/tools/upscale_mpvhook_gen.py" "$UPS/nnedi3-nns32-win8x4.hook" "$UPS/ArtCNN_C4F16.glsl"
+upstep upscale_bundle_headers.py
+rm -rf "$UPV"
+st "OMNI_VIDEO_UPSCALERS_V1: $(tail -1 "$LT_/upscalers.log")"
 CGT=$TT/webkit/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics; CGB=$TB/webkit/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics
 for f in ogp-s1-drawingarea.inc ogp-s1-surface.inc ogp-s1-policy.h ogp-s1b-async.inc; do
   cmp -s "$CGT/$f" "$CGB/$f" && echo "same-as-child $f $(sha256sum "$CGT/$f" | cut -c1-8)" || echo "DIFF-from-child $f T $(sha256sum "$CGT/$f" | cut -c1-8) C $(sha256sum "$CGB/$f" | cut -c1-8)"
